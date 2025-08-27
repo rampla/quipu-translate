@@ -28,7 +28,7 @@ vector<string> split_whitespace(const string &s){
     return out;
 }
 
-string code_to_quipu(const string &code){
+string number_to_quipu(const string &code){
     string out;
     for(size_t i=0;i<code.size();++i){
         char c = code[i];
@@ -41,7 +41,7 @@ string code_to_quipu(const string &code){
     return out;
 }
 
-string quipu_to_code(const string &quipu){
+string quipu_to_number(const string &quipu){
     vector<string> parts = split_whitespace(quipu);
     string out;
     for(size_t i=0;i<parts.size();++i){
@@ -94,7 +94,7 @@ string normalize_upper_with_ntilde(const string &s){
     return t;
 }
 
-string name_to_quipu(const string &name_raw){
+string text_to_quipu(const string &name_raw){
     string name = normalize_upper_with_ntilde(trim(name_raw));
     vector<string> cps = utf8_codepoints(name);
     string out;
@@ -116,7 +116,7 @@ string name_to_quipu(const string &name_raw){
     return out;
 }
 
-string quipu_to_name(const string &quipu){
+string quipu_to_text(const string &quipu){
     vector<string> parts = split_whitespace(quipu);
     string out;
     for(size_t i=0;i<parts.size();++i){
@@ -136,30 +136,26 @@ int main(){
 
     while(true){
         cout << "--- Quipu Translator ---\n";
-        cout << "1) code_to_quipu\n";
-        cout << "2) quipu_to_code\n";
-        cout << "3) name_to_quipu\n";
-        cout << "4) quipu_to_name\n";
-        cout << "5) order_to_quipu\n";
-        cout << "6) quipu_to_order\n";
-        cout << "7) exit\n";
+        cout << "1) number_to_quipu\n";
+        cout << "2) quipu_to_number\n";
+        cout << "3) text_to_quipu\n";
+        cout << "4) quipu_to_text\n";
+        cout << "5) exit\n";
         cout << "select option: " << flush;
         string option_line;
         if(!getline(cin, option_line)) break;
         int option = 0;
         try{ option = stoi(trim(option_line)); } catch(...) { option = 0; }
-        if(option == 7) break;
+        if(option == 5) break;
         cout << "enter input: " << flush;
         string input;
         if(!getline(cin,input)) break;
         string result;
         switch(option){
-            case 1: result = code_to_quipu(trim(input)); break;
-            case 2: result = quipu_to_code(trim(input)); break;
-            case 3: result = name_to_quipu(input); break;
-            case 4: result = quipu_to_name(trim(input)); break;
-            case 5: result = code_to_quipu(trim(input)); break;
-            case 6: result = quipu_to_code(trim(input)); break;
+            case 1: result = number_to_quipu(trim(input)); break;
+            case 2: result = quipu_to_number(trim(input)); break;
+            case 3: result = text_to_quipu(input); break;
+            case 4: result = quipu_to_text(trim(input)); break;
             default: result = "ERROR: invalid option"; break;
         }
         cout << "result: " << result << "\n\n";
